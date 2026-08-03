@@ -1,0 +1,34 @@
+## Build outputs and artifacts
+[Bb]in/
+[Oo]bj/
+Generated_Code/
+
+## Visual Studio temporary and user-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.vs/
+
+## Visual Studio Code cache and workspace files
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+## JetBrains Rider / IntelliJ caches
+.idea/
+*.sln.iml
+
+## CoreCLR and crash dumps
+*.prof
+*.pid
+*.log
+*.testresults
+mono_crash.*
+
+## Secret and local environment configurations
+*.usersecrets
+appsettings.Development.json
+appsettings.Local.json
