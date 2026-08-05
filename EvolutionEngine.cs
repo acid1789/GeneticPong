@@ -10,10 +10,9 @@ namespace GeneticPong
 	internal class GenerationReportArgs : EventArgs
 	{
 		public int Generation { get; set; }
-		public double BestScore { get; set; }
+		public FitnessEvaluator.FitnessScore BestScore { get; set; }
 		public int BestGenomeSize { get; set; }
-		public byte[] BestGenomeData { get; set; }
-		public bool CanRender { get; set; }
+		public byte[] BestGenomeData { get; set; }		
 	}
 
 	internal class EvolutionEngine
@@ -31,14 +30,12 @@ namespace GeneticPong
 		internal struct CandidateRank
 		{
 			public byte[] Genome;
-			public double Score;
-			public bool CanRender;
+			public FitnessEvaluator.FitnessScore Score;
 
-			public CandidateRank(byte[] genome, double score, bool canRender)
+			public CandidateRank(byte[] genome, FitnessEvaluator.FitnessScore score)
 			{
 				Genome = genome;
 				Score = score;
-				CanRender = canRender;
 			}
 		}
 
@@ -49,10 +46,9 @@ namespace GeneticPong
 			_population = new List<byte[]>();
 		}
 
-		(double[] scores, bool[] renderedFlags) MainLoop()
+		FitnessEvaluator.FitnessScore[] MainLoop()
 		{
-			double[] fitnessScores = new double[PopulationSize];
-			bool[] renderFlags = new bool[PopulationSize];
+			FitnessEvaluator.FitnessScore[] fitnessScores = new FitnessEvaluator.FitnessScore[PopulationSize];
 			if (parallelExecutionEnabled)
 			{
 				// --- MULTI-THREADING SAFETY GOVERNOR ---
@@ -72,9 +68,7 @@ namespace GeneticPong
 						Habitat localHabitat = new Habitat();
 						CPU localCpu = new CPU();
 
-						var result = _evaluator.Evaluate(_population[i], localHabitat, localCpu);
-						fitnessScores[i] = result.score;
-						renderFlags[i] = result.canRender;
+						fitnessScores[i] = _evaluator.Evaluate(_population[i], localHabitat, localCpu);
 					}
 					catch (Exception threadEx)
 					{
@@ -87,8 +81,21 @@ namespace GeneticPong
 						}
 
 						// Fail-safe default score so the engine can skip the corrupted worker path
-						fitnessScores[i] = 0.0;
-						renderFlags[i] = false;
+						fitnessScores[i] = new FitnessEvaluator.FitnessScore
+						{
+							canRender = false,
+							fitness = 0.0,
+							visualPresence = 0.0,
+							boundedEnvelope = 0.0,
+							activeErasure = 0.0,
+							shapeMovement = 0.0,
+							shapes = 0.0,
+							compactClustering = 0.0,
+							alphaNumeric = 0.0,
+							memoryDispersion = 0.0,
+							executionVitality = 0.0,
+							ramAsciiScore = 0.0
+						};
 					}
 				});
 			}
@@ -99,12 +106,10 @@ namespace GeneticPong
 					Habitat localHabitat = new Habitat();
 					CPU localCpu = new CPU();
 
-					var result = _evaluator.Evaluate(_population[i], localHabitat, localCpu);
-					fitnessScores[i] = result.score;
-					renderFlags[i] = result.canRender;
+					fitnessScores[i] = _evaluator.Evaluate(_population[i], localHabitat, localCpu);
 				}
 			}
-			return (fitnessScores, renderFlags);
+			return fitnessScores;
 		}
 
 		public void RunEvolution(int totalGenerationsToRun)
@@ -127,23 +132,22 @@ namespace GeneticPong
 
 			for (int gen = startingGeneration; gen < endGeneration; gen++)
 			{
-				(double[] fitnessScores, bool[] renderedFlags) = MainLoop();
+				FitnessEvaluator.FitnessScore[] fitnessScores = MainLoop();
 
 				List<CandidateRank> rankedPopulation = new List<CandidateRank>(PopulationSize);
 				for (int i = 0; i < PopulationSize; i++)
 				{
-					rankedPopulation.Add(new CandidateRank(_population[i], fitnessScores[i], renderedFlags[i]));
+					rankedPopulation.Add(new CandidateRank(_population[i], fitnessScores[i]));
 				}
 
-				rankedPopulation = rankedPopulation.OrderByDescending(x => x.Score).ToList();
+				rankedPopulation = rankedPopulation.OrderByDescending(x => x.Score.fitness).ToList();
 
 				OnGenerationComplete?.Invoke(this, new GenerationReportArgs
 				{
 					Generation = gen,
 					BestScore = rankedPopulation[0].Score,
 					BestGenomeSize = rankedPopulation[0].Genome.Length,
-					BestGenomeData = rankedPopulation[0].Genome,
-					CanRender = rankedPopulation[0].CanRender
+					BestGenomeData = rankedPopulation[0].Genome
 				});
 
 				EvolutionSerializer.SavePopulation(_population, gen + 1);
@@ -162,7 +166,7 @@ namespace GeneticPong
 				// --- STEP 2: PRE-CALCULATE PROPORTIONAL WEIGHTS ---
 				// We build a cumulative probability wheel. An individual's slice size
 				// on this wheel matches their proportion of the total population fitness.
-				double totalFitnessSum = rankedPopulation.Sum(c => c.Score);
+				double totalFitnessSum = rankedPopulation.Sum(c => c.Score.fitness);
 				double[] cumulativeProportions = new double[PopulationSize];
 
 				if (totalFitnessSum > 0)
@@ -170,7 +174,7 @@ namespace GeneticPong
 					double runningSum = 0;
 					for (int i = 0; i < PopulationSize; i++)
 					{
-						runningSum += rankedPopulation[i].Score;
+						runningSum += rankedPopulation[i].Score.fitness;
 						cumulativeProportions[i] = runningSum / totalFitnessSum;
 					}
 				}

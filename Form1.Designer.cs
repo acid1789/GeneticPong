@@ -43,10 +43,10 @@ namespace GeneticPong
 			evolutionGenomeWidget1.BackColor = Color.Transparent;
 			evolutionGenomeWidget1.Location = new Point(9, 9);
 			evolutionGenomeWidget1.Margin = new Padding(0);
-			evolutionGenomeWidget1.MaximumSize = new Size(268, 320);
-			evolutionGenomeWidget1.MinimumSize = new Size(268, 320);
+			evolutionGenomeWidget1.MaximumSize = new Size(268, 622);
+			evolutionGenomeWidget1.MinimumSize = new Size(268, 622);
 			evolutionGenomeWidget1.Name = "evolutionGenomeWidget1";
-			evolutionGenomeWidget1.Size = new Size(268, 320);
+			evolutionGenomeWidget1.Size = new Size(268, 622);
 			evolutionGenomeWidget1.TabIndex = 3;
 			// 
 			// evolutionGenomeWidget2
@@ -54,10 +54,10 @@ namespace GeneticPong
 			evolutionGenomeWidget2.BackColor = Color.Transparent;
 			evolutionGenomeWidget2.Location = new Point(277, 9);
 			evolutionGenomeWidget2.Margin = new Padding(0);
-			evolutionGenomeWidget2.MaximumSize = new Size(268, 320);
-			evolutionGenomeWidget2.MinimumSize = new Size(268, 320);
+			evolutionGenomeWidget2.MaximumSize = new Size(268, 622);
+			evolutionGenomeWidget2.MinimumSize = new Size(268, 622);
 			evolutionGenomeWidget2.Name = "evolutionGenomeWidget2";
-			evolutionGenomeWidget2.Size = new Size(268, 320);
+			evolutionGenomeWidget2.Size = new Size(268, 622);
 			evolutionGenomeWidget2.TabIndex = 4;
 			// 
 			// evolutionGenomeWidget3
@@ -65,10 +65,10 @@ namespace GeneticPong
 			evolutionGenomeWidget3.BackColor = Color.Transparent;
 			evolutionGenomeWidget3.Location = new Point(545, 9);
 			evolutionGenomeWidget3.Margin = new Padding(0);
-			evolutionGenomeWidget3.MaximumSize = new Size(268, 320);
-			evolutionGenomeWidget3.MinimumSize = new Size(268, 320);
+			evolutionGenomeWidget3.MaximumSize = new Size(268, 622);
+			evolutionGenomeWidget3.MinimumSize = new Size(268, 622);
 			evolutionGenomeWidget3.Name = "evolutionGenomeWidget3";
-			evolutionGenomeWidget3.Size = new Size(268, 320);
+			evolutionGenomeWidget3.Size = new Size(268, 622);
 			evolutionGenomeWidget3.TabIndex = 5;
 			// 
 			// evolutionGenomeWidget4
@@ -76,10 +76,10 @@ namespace GeneticPong
 			evolutionGenomeWidget4.BackColor = Color.Transparent;
 			evolutionGenomeWidget4.Location = new Point(813, 9);
 			evolutionGenomeWidget4.Margin = new Padding(0);
-			evolutionGenomeWidget4.MaximumSize = new Size(268, 320);
-			evolutionGenomeWidget4.MinimumSize = new Size(268, 320);
+			evolutionGenomeWidget4.MaximumSize = new Size(268, 622);
+			evolutionGenomeWidget4.MinimumSize = new Size(268, 622);
 			evolutionGenomeWidget4.Name = "evolutionGenomeWidget4";
-			evolutionGenomeWidget4.Size = new Size(268, 320);
+			evolutionGenomeWidget4.Size = new Size(268, 622);
 			evolutionGenomeWidget4.TabIndex = 6;
 			// 
 			// evolutionGenomeWidget5
@@ -87,10 +87,10 @@ namespace GeneticPong
 			evolutionGenomeWidget5.BackColor = Color.Transparent;
 			evolutionGenomeWidget5.Location = new Point(1081, 9);
 			evolutionGenomeWidget5.Margin = new Padding(0);
-			evolutionGenomeWidget5.MaximumSize = new Size(268, 320);
-			evolutionGenomeWidget5.MinimumSize = new Size(268, 320);
+			evolutionGenomeWidget5.MaximumSize = new Size(268, 622);
+			evolutionGenomeWidget5.MinimumSize = new Size(268, 622);
 			evolutionGenomeWidget5.Name = "evolutionGenomeWidget5";
-			evolutionGenomeWidget5.Size = new Size(268, 320);
+			evolutionGenomeWidget5.Size = new Size(268, 622);
 			evolutionGenomeWidget5.TabIndex = 7;
 			// 
 			// evolutionGenomeWidget6
@@ -98,10 +98,10 @@ namespace GeneticPong
 			evolutionGenomeWidget6.BackColor = Color.Transparent;
 			evolutionGenomeWidget6.Location = new Point(1349, 9);
 			evolutionGenomeWidget6.Margin = new Padding(0);
-			evolutionGenomeWidget6.MaximumSize = new Size(268, 320);
-			evolutionGenomeWidget6.MinimumSize = new Size(268, 320);
+			evolutionGenomeWidget6.MaximumSize = new Size(268, 622);
+			evolutionGenomeWidget6.MinimumSize = new Size(268, 622);
 			evolutionGenomeWidget6.Name = "evolutionGenomeWidget6";
-			evolutionGenomeWidget6.Size = new Size(268, 320);
+			evolutionGenomeWidget6.Size = new Size(268, 622);
 			evolutionGenomeWidget6.TabIndex = 8;
 			// 
 			// Form1

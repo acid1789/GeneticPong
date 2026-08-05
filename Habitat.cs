@@ -22,7 +22,7 @@ namespace GeneticPong
 		public const int ProgramSize = 1024*256; // Maximum binary size of the genome
 
 		// Hardware Data Array (Addressable by the program)
-		private readonly byte[] _hardwareMemory;
+		public readonly List<byte>[] _hardwareMemory;
 
 		// Isolated Genome Array (Completely separate firewall)
 		private readonly byte[] _programGenome;
@@ -32,11 +32,6 @@ namespace GeneticPong
 		// --- Native VSYNC Configurations ---
 		public const int CyclesPerFrame = 5000;
 		private const int FrameCounterRegisterOffset = 0;
-
-		// Slices exposed to the habitat manager for testing, injection, and visualization
-		public Memory<byte> InputSpace => new(_hardwareMemory, InputOffset, InputSize);
-		public Memory<byte> VramSpace => new(_hardwareMemory, VramOffset, VramSize);
-		public Memory<byte> ScratchpadRamSpace => new(_hardwareMemory, RamOffset, RamSize);
 
 		/// <summary>
 		/// Exposes the isolated program memory as a ReadOnlySpan to ensure the outer 
@@ -48,7 +43,11 @@ namespace GeneticPong
 
 		public Habitat()
 		{
-			_hardwareMemory = new byte[TotalAddressableMemory];
+			_hardwareMemory = new List<byte>[TotalAddressableMemory];
+			for (int i = 0; i < TotalAddressableMemory; i++)
+			{
+				_hardwareMemory[i] = new List<byte> { 0 }; // Initialize with a default value of 0
+			}
 			_programGenome = new byte[ProgramSize];
 			Sketchbook = new Sketchbook();
 		}
@@ -69,9 +68,9 @@ namespace GeneticPong
 
 		public void TriggerNativeVsync(ref CPU cpu)
 		{
-			Sketchbook.AppendFrame(_hardwareMemory.AsSpan(VramOffset, VramSize));
-
-			_hardwareMemory[InputOffset + FrameCounterRegisterOffset]++;
+			byte FrameCounter = ReadMemory(InputOffset + FrameCounterRegisterOffset);			
+			WriteMemory(InputOffset + FrameCounterRegisterOffset, ++FrameCounter);
+			ClearRamWriteHistory();
 			cpu.IsHalted = false;
 		}
 
@@ -89,7 +88,7 @@ namespace GeneticPong
 		public byte ReadMemory(int address)
 		{
 			if (address < 0 || address >= TotalAddressableMemory) return 0;
-			return _hardwareMemory[address];
+			return _hardwareMemory[address].Last();
 		}
 
 		/// <summary>
@@ -99,18 +98,28 @@ namespace GeneticPong
 		public void WriteMemory(int address, byte value)
 		{
 			if (address < 0 || address >= TotalAddressableMemory) return;
-			_hardwareMemory[address] = value;
-			if (address >= VramOffset && address < RamOffset)
+			_hardwareMemory[address].Add(value);
+		}
+
+		public void ClearRamWriteHistory()
+		{
+			for (int i = VramOffset; i < TotalAddressableMemory; i++)
 			{
-				//Debug.WriteLine("WriteMemory: Address=0x" + address.ToString("X4") + " Value=" + value);
+				byte currentValue = _hardwareMemory[i].Last();
+				_hardwareMemory[i].Clear();
+				_hardwareMemory[i].Add(currentValue);
 			}
 		}
 
 		public void ClearEnvironmentState()
 		{
 			// Wipe data structures but preserve the loaded genome array
-			Array.Clear(_hardwareMemory, 0, TotalAddressableMemory);
-			Sketchbook.Clear();
+			for (int i = 0; i < TotalAddressableMemory; i++)
+			{
+				_hardwareMemory[i].Clear();
+				_hardwareMemory[i].Add(0); // Reset to default value	
+			}
+			Sketchbook.Clear();			
 		}
 	}
 }

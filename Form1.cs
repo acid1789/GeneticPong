@@ -57,14 +57,14 @@ namespace GeneticPong
 				return;
 			}
 
-			Debug.WriteLine($"[Gen {e.Generation}] Top Score: {e.BestScore:F1} | Size: {e.BestGenomeSize} bytes | Can Render: {e.CanRender}");
+			Debug.WriteLine($"[Gen {e.Generation}] Top Score: {e.BestScore.fitness:F1} | Size: {e.BestGenomeSize} bytes");
 
-			if (e.CanRender)
+			if (e.BestScore.canRender)
 			{
 				bool drawThisOne = true;
 				if (_previousReport != null)
 				{
-					if (_previousReport.BestGenomeSize == e.BestGenomeSize && _previousReport.BestScore == e.BestScore)
+					if (_previousReport.BestGenomeSize == e.BestGenomeSize && _previousReport.BestScore.fitness == e.BestScore.fitness)
 					{
 						drawThisOne = false;
 					}
@@ -73,7 +73,7 @@ namespace GeneticPong
 				if (drawThisOne)
 				{
 					// Load the best genome into the next available widget
-					_widgets[_nextWidgetIndex].UpdateDisplay(e.Generation, e.BestGenomeSize, e.BestGenomeData);
+					_widgets[_nextWidgetIndex].UpdateDisplay(e.Generation, e.BestGenomeSize, e.BestGenomeData, e.BestScore);
 					_nextWidgetIndex++;
 					if (_nextWidgetIndex >= _widgets.Count)
 					{
